@@ -1,3 +1,354 @@
-<html>
-  bermain
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Celestial Voyage - Jelajahi Keindahan Angkasa Raya</title>
+  <meta name="description" content="Masuki petualangan kosmik dengan warna-warna tenang dan visual angkasa raya yang memukau. Ciptakan planet kustom Anda sendiri dan rasakan harmoni alam semesta.">
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Canvas for Starfield Background -->
+  <canvas id="starfield"></canvas>
+  
+  <!-- Soft Nebula Glow Overlays -->
+  <div class="nebula nebula-teal"></div>
+  <div class="nebula nebula-purple"></div>
+
+  <!-- Cosmic Audio Synthesizer Controller -->
+  <div class="ambient-control-card" id="ambient-card">
+    <div class="card-header">
+      <div class="sound-wave">
+        <span></span><span></span><span></span><span></span>
+      </div>
+      <h4>Transmisi Kosmik</h4>
+    </div>
+    <p>Aktifkan frekuensi ambient untuk menemani penjelajahan Anda.</p>
+    <div class="audio-buttons">
+      <button id="toggle-audio" class="btn btn-audio">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" id="play-icon">
+          <polygon points="5 3 19 12 5 21 5 3"></polygon>
+        </svg>
+        Dengarkan
+      </button>
+      <div class="volume-slider-container">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+        </svg>
+        <input type="range" id="volume-slider" min="0" max="1" step="0.05" value="0.5">
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Navigation -->
+  <header class="main-header">
+    <div class="logo">
+      <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" class="logo-icon">
+        <circle cx="12" cy="12" r="9"></circle>
+        <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+        <path d="M2 12h20"></path>
+      </svg>
+      <span class="logo-text">CELESTIAL</span>
+    </div>
+    <nav class="nav-links">
+      <a href="#hero" class="active">Beranda</a>
+      <a href="#explorer">Galeri Planet</a>
+      <a href="#creator">Ciptakan Dunia</a>
+      <a href="#timeline">Jalur Waktu</a>
+    </nav>
+    <div class="telemetry">
+      <span class="pulse-indicator"></span>
+      <span id="coordinates-display">LAT: 04.120 // LONG: 99.871</span>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section id="hero" class="hero-section">
+      <div class="hero-content">
+        <div class="badge">EKSPEDISI 2026</div>
+        <h1>Jelajahi Batas<br><span class="gradient-text">Cakrawala Kosmik</span></h1>
+        <p class="hero-description">
+          Saksikan keindahan senyap angkasa raya. Desain yang tenang, warna yang menyejukkan mata, dan petualangan tanpa batas menanti di balik kegelapan bintang-bintang.
+        </p>
+        <div class="hero-actions">
+          <a href="#explorer" class="btn btn-primary">Mulai Ekspedisi</a>
+          <a href="#creator" class="btn btn-secondary">Ciptakan Planet</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="orbit-container">
+          <div class="orbit orbit-1"></div>
+          <div class="orbit orbit-2"></div>
+          <div class="orbit orbit-3"></div>
+          <div class="hero-planet">
+            <div class="planet-shadow"></div>
+            <div class="planet-glow"></div>
+          </div>
+          <div class="moon"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Planet Explorer Section -->
+    <section id="explorer" class="explorer-section">
+      <div class="section-header">
+        <div class="section-title-wrap">
+          <span class="section-subtitle">Katalog Eksplorasi</span>
+          <h2>Dunia Yang Ditemukan</h2>
+        </div>
+        <p class="section-desc">Eksplorasi planet-planet jauh dengan atmosfer unik dan pemandangan yang menyegarkan mata.</p>
+      </div>
+
+      <div class="planet-grid">
+        <!-- Planet Card 1 -->
+        <div class="planet-card" data-planet="aetheria">
+          <div class="planet-card-visual" style="background: radial-gradient(circle at 30% 30%, #a5f3fc, #0891b2 70%); box-shadow: 0 0 25px rgba(8, 145, 178, 0.4);">
+            <div class="planet-card-shadow"></div>
+          </div>
+          <div class="planet-card-info">
+            <span class="planet-tag tag-gas">Raksasa Gas</span>
+            <h3>Aetheria</h3>
+            <p>Atmosfer helium ringan dengan badai elektrik berwarna turquoise yang lembut dipandang.</p>
+            <div class="planet-meta">
+              <span><strong>Jarak:</strong> 4.2 Light Years</span>
+              <span><strong>Suhu:</strong> -80°C</span>
+            </div>
+            <button class="btn-detail">Lihat Telemetri →</button>
+          </div>
+        </div>
+
+        <!-- Planet Card 2 -->
+        <div class="planet-card" data-planet="zephyria">
+          <div class="planet-card-visual" style="background: radial-gradient(circle at 30% 30%, #e9d5ff, #7c3aed 70%); box-shadow: 0 0 25px rgba(124, 58, 237, 0.3);">
+            <div class="planet-card-shadow"></div>
+            <div class="planet-card-rings"></div>
+          </div>
+          <div class="planet-card-info">
+            <span class="planet-tag tag-ice">Cincin Kristal</span>
+            <h3>Zephyria</h3>
+            <p>Planet dingin berselimutkan kristal es ungu dengan cincin gas sirkular yang berkilau tenang.</p>
+            <div class="planet-meta">
+              <span><strong>Jarak:</strong> 12.8 Light Years</span>
+              <span><strong>Suhu:</strong> -142°C</span>
+            </div>
+            <button class="btn-detail">Lihat Telemetri →</button>
+          </div>
+        </div>
+
+        <!-- Planet Card 3 -->
+        <div class="planet-card" data-planet="solaria">
+          <div class="planet-card-visual" style="background: radial-gradient(circle at 30% 30%, #fef3c7, #d97706 70%); box-shadow: 0 0 25px rgba(217, 119, 6, 0.35);">
+            <div class="planet-card-shadow"></div>
+          </div>
+          <div class="planet-card-info">
+            <span class="planet-tag tag-rocky">Silikat Emas</span>
+            <h3>Solaria-IV</h3>
+            <p>Gurun pasir silikat berpendar emas lembut dengan kandungan mineral berharga tinggi.</p>
+            <div class="planet-meta">
+              <span><strong>Jarak:</strong> 7.5 Light Years</span>
+              <span><strong>Suhu:</strong> 45°C</span>
+            </div>
+            <button class="btn-detail">Lihat Telemetri →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Planet Creator Section -->
+    <section id="creator" class="creator-section">
+      <div class="creator-layout">
+        <div class="creator-control-panel">
+          <span class="section-subtitle">Laboratorium Terraforming</span>
+          <h2>Ciptakan Dunia Baru</h2>
+          <p>Ubah koordinat atmosfer, struktur geologis, dan bioma untuk merancang planet unik Anda sendiri.</p>
+
+          <form id="planet-creator-form">
+            <div class="form-group">
+              <label for="p-name">Nama Planet</label>
+              <input type="text" id="p-name" value="Novaterra" maxlength="15">
+            </div>
+
+            <div class="form-group">
+              <label for="p-hue">Bioma Utama (Warna Hue: <span id="hue-val">180</span>°)</label>
+              <input type="range" id="p-hue" min="0" max="360" value="180">
+            </div>
+
+            <div class="form-group">
+              <label for="p-size">Ukuran (Radius: <span id="size-val">120</span>px)</label>
+              <input type="range" id="p-size" min="80" max="150" value="120">
+            </div>
+
+            <div class="form-group">
+              <label for="p-rotation">Rotasi Atmosfer (Kecepatan: <span id="rot-val">1.5</span>)</label>
+              <input type="range" id="p-rotation" min="0" max="4" step="0.2" value="1.5">
+            </div>
+
+            <div class="form-row">
+              <div class="form-checkbox">
+                <input type="checkbox" id="p-rings" checked>
+                <label for="p-rings">Cincin Orbital</label>
+              </div>
+              <div class="form-checkbox">
+                <input type="checkbox" id="p-atmosphere" checked>
+                <label for="p-atmosphere">Glow Atmosfer</label>
+              </div>
+            </div>
+
+            <button type="button" id="btn-randomize" class="btn btn-secondary btn-full">Acak Parameter</button>
+          </form>
+        </div>
+
+        <div class="creator-preview-panel">
+          <div class="preview-title">
+            <span class="status-dot"></span>
+            <span id="preview-name-label">NOVATERRA</span>
+          </div>
+          <div class="canvas-container">
+            <canvas id="planet-canvas" width="400" height="400"></canvas>
+            <div class="telemetry-grid">
+              <div class="tele-box">
+                <span class="tele-label">GRAVITASI</span>
+                <span class="tele-val" id="tele-gravity">1.08 G</span>
+              </div>
+              <div class="tele-box">
+                <span class="tele-label">ATMOSFER</span>
+                <span class="tele-val" id="tele-gas">N₂/O₂/Ar</span>
+              </div>
+              <div class="tele-box">
+                <span class="tele-label">HABITABILITAS</span>
+                <span class="tele-val" id="tele-hab">87%</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Exploration Timeline Section -->
+    <section id="timeline" class="timeline-section">
+      <div class="section-header centered">
+        <span class="section-subtitle">Arsip Ekspedisi</span>
+        <h2>Langkah Menembus Batas</h2>
+        <p>Sejarah perjalanan umat manusia meninggalkan bumi menuju perbatasan galaksi baru.</p>
+      </div>
+
+      <div class="timeline-container">
+        <div class="timeline-line"></div>
+
+        <!-- Timeline Item 1 -->
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <span class="timeline-date">2039</span>
+            <h3>Koloni Mandiri Mars</h3>
+            <p>Pembangunan kubah pemukiman pertama di dataran Elysium Planitia, dihuni 120 peneliti perintis.</p>
+          </div>
+        </div>
+
+        <!-- Timeline Item 2 -->
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <span class="timeline-date">2082</span>
+            <h3>Lompatan Ke Bulan Europa</h3>
+            <p>Menembus es setebal 20km untuk menemukan samudera bawah tanah cair di bulan Jupiter, Europa.</p>
+          </div>
+        </div>
+
+        <!-- Timeline Item 3 -->
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <span class="timeline-date">2115</span>
+            <h3>Reaktor Fusi Antarbintang</h3>
+            <p>Mesin fusi deuterium-helium diluncurkan, mempercepat penjelajahan di luar Tata Surya kita.</p>
+          </div>
+        </div>
+
+        <!-- Timeline Item 4 -->
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <span class="timeline-date">2148</span>
+            <h3>Kontak Pertama Aetheria</h3>
+            <p>Pesawat nirawak Voyager-9 mengirim data pendaratan atmosfer pertama pada raksasa gas Aetheria.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Detailed Planet Info Modal -->
+  <div class="modal-overlay" id="detail-modal">
+    <div class="modal-card">
+      <button class="modal-close" id="modal-close-btn">&times;</button>
+      <div class="modal-layout">
+        <div class="modal-visual-wrap">
+          <div class="modal-visual-planet" id="modal-planet-sphere">
+            <div class="modal-planet-shadow"></div>
+          </div>
+        </div>
+        <div class="modal-details">
+          <span class="modal-subtitle" id="modal-planet-class">Raksasa Gas</span>
+          <h2 id="modal-planet-name">Aetheria</h2>
+          <p id="modal-planet-desc">Deskripsi lengkap planet.</p>
+          
+          <div class="modal-specs">
+            <div class="spec-item">
+              <span class="spec-label">Jarak Orbital</span>
+              <span class="spec-value" id="modal-spec-dist">4.2 Light Years</span>
+            </div>
+            <div class="spec-item">
+              <span class="spec-label">Suhu Rata-rata</span>
+              <span class="spec-value" id="modal-spec-temp">-80°C</span>
+            </div>
+            <div class="spec-item">
+              <span class="spec-label">Massa Planet</span>
+              <span class="spec-value" id="modal-spec-mass">1.25 Jupiter Mass</span>
+            </div>
+            <div class="spec-item">
+              <span class="spec-label">Komposisi Atmosfer</span>
+              <span class="spec-value" id="modal-spec-atm">Helium, Neon, Amonia</span>
+            </div>
+          </div>
+          
+          <div class="telemetry-chart">
+            <div class="telemetry-chart-header">
+              <span>ALIRAN DATA TELEMETRI REALTIME</span>
+              <span class="live-indicator">LIVE</span>
+            </div>
+            <div class="sensor-grid">
+              <div class="sensor-readout">
+                <span>Radiasi Elektromagnetik:</span>
+                <strong id="readout-rad">1.4 mSv/h</strong>
+              </div>
+              <div class="sensor-readout">
+                <span>Kerapatan Atmosfer:</span>
+                <strong id="readout-pres">0.82 atm</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="main-footer">
+    <p>&copy; 2026 CELESTIAL Project. Dirancang dengan keindahan kosmik yang damai.</p>
+    <div class="footer-telemetry">
+      <span>SYSTEMS ACTIVE</span>
+      <span class="system-status active"></span>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
 </html>
